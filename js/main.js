@@ -160,3 +160,10 @@ $$(".img").forEach(el => {
   const m = /url\(["']?([^"')]+)["']?\)/.exec(el.getAttribute("style") || "");
   if (m) el.style.setProperty("--i", `url("${new URL(m[1], document.baseURI).href}")`);
 });
+
+/* video autoplay: dikhne par chalta hai, hatne par rukta hai (bina awaaz ke) */
+$$("video").forEach(v => {
+  v.muted = true; v.loop = true; v.playsInline = true;
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {threshold: .4}).observe(v);
+});
