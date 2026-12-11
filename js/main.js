@@ -142,11 +142,9 @@ $("#dform").addEventListener("submit", async e => {
       description: seva, ...(order_id && { order_id }),
       prefill: { name, email, contact: phone }, readonly: { name: true, email: true, contact: true },
       notes: { seva }, theme: { color: CONFIG.THEME },
-      handler: r => {
-        unlock(); const t = $("#thanks"), safe = name.replace(/[<>&]/g, ""); t.hidden = false;
-        t.innerHTML = `<b>🙏 ${M("Thank you", "धन्यवाद")}, ${safe}!</b><br>${M("Your donation of", "आपका")} ₹${fmt(amt)} ${M("was successful.", "का दान सफल रहा।")}<br><small>ID: ${r.razorpay_payment_id}</small>`;
-        $("#dform").reset(); amount.value = 2100; sync(); t.scrollIntoView({ behavior: "smooth", block: "center" });
-      },
+    handler: r => { unlock();
+  try { sessionStorage.setItem("donation", JSON.stringify({name, email, phone, amt, seva, pid: r.razorpay_payment_id, t: Date.now()})); } catch (e) {}
+  location.href = "thank-you.html?pid=" + encodeURIComponent(r.razorpay_payment_id); },
       modal: { ondismiss: unlock, escape: true }
     });
     rzp.on("payment.failed", r => { err.textContent = M("Payment failed: ", "पेमेंट विफल: ") + (r.error.description || ""); });
