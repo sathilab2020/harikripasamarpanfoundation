@@ -127,7 +127,7 @@ if (location.protocol === "file:") console.warn("Razorpay file:// par theek se n
 $("#dform").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return; err.textContent = "";
   const name = $("#name").value.trim(), phone = $("#phone").value.trim(), email = $("#email").value.trim(), amt = Math.round(+amount.value);
-  if (!(amt >= 10)) return err.textContent = M("Minimum amount is ₹10.", "कम से कम ₹10 की राशि डालें।");
+  if (!(amt >= 1)) return err.textContent = M("Minimum amount is ₹1.", "कम से कम ₹1 की राशि डालें।");
   if (name.length < 2) return err.textContent = M("Please enter your name.", "कृपया अपना नाम लिखें।");
   if (!/^[6-9]\d{9}$/.test(phone)) return err.textContent = M("Enter a valid 10-digit mobile number.", "सही 10 अंकों का मोबाइल नंबर डालें।");
   if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = M("Enter a valid email.", "सही ईमेल डालें।");
