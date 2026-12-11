@@ -193,7 +193,7 @@ footer p{color:#a9bbb5}footer .brand{color:#fff;margin-bottom:12px}
 .slider.one .track>*{aspect-ratio:4/3;width:100%}
 .faq .img.r,.tears .slider,.about .img.r,.promise .img.r{width:100%}
 .brand img{height:54px;width:auto}
-.fgrid .brand img{height:76px;background:transparent;padding:6px 14px;border-radius:14px}
+.fgrid .brand img{height:100px;background:transparent;padding:6px 14px;border-radius:14px}
 .tsl .track>*{flex:0 0 calc((100% - 18px)/2)}
 .tsl .sb.p{left:-22px}.tsl .sb.n{right:-22px}
 @media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.sp{grid-template-columns:minmax(0,1fr)}.tsl .track>*{flex-basis:100%}.tsl .sb.p{left:6px}.tsl .sb.n{right:6px}}
