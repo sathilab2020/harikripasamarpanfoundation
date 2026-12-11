@@ -4,7 +4,7 @@ const CONFIG = {
   POSTER: "images/video-poster.jpg", // optional
   BANNER_MOBILE: "images/2.jpg.webp", // mobile banner (file na mile to desktop banner dikhega)
   BANNER: "images/banner.webp", // banner image ka path ya poora link (https://...)
-  RAZORPAY_KEY: "rzp_test_SvSudtv8S9fTKl", // Razorpay Dashboard > API Keys > Key ID
+  RAZORPAY_KEY: "rzp_live_SwFbKWVLQVKsOb", // Razorpay Dashboard > API Keys > Key ID
   ORG_NAME: "Harikripa Samarpan Foundation",
   LOGO: "images/logo.png", THEME: "#0f6b55",
   RAISED: 460800, GOAL: 3000000,
