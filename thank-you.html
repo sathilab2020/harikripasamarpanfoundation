@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You – Harikripa Samarpan Foundation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+ body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(160deg,#0a3f33,#0f6b55 60%,#2f9b80)}
+ .rc{width:min(440px,100%);background:#fff;border-radius:28px;box-shadow:0 40px 80px -30px #000b;overflow:hidden;animation:up .8s both}
+ @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+ .top{text-align:center;padding:34px 24px 26px}
+ .logo{height:56px;margin:0 auto 18px;display:block}
+ .tick{width:64px;height:64px;border-radius:50%;background:#16c172;display:grid;place-items:center;margin:0 auto 14px;animation:pop .6s .3s both}
+ .tick svg{width:34px;height:34px;stroke:#fff;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .6s .7s forwards}
+ @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}@keyframes dr{to{stroke-dashoffset:0}}
+ .amt{font:700 2.3rem 'Poppins';color:#10234a}
+ .ok{color:#6b7794;font-weight:500}
+ .box{border-top:10px solid #f2f4f8;padding:6px 26px 10px}
+ .box+.box{border-top-width:10px}
+ .row{display:flex;justify-content:space-between;gap:18px;padding:13px 0;font-size:.95rem}
+ .row span:first-child{color:#6b7794;white-space:nowrap}.row span:last-child{color:#10234a;font-weight:600;text-align:right;word-break:break-all}
+ .msg{padding:22px 26px 6px;text-align:center}.msg h1{font-size:1.45rem;margin-bottom:8px}.msg p{font-size:.95rem;margin-bottom:8px}
+ .acts{display:grid;gap:10px;padding:14px 26px 28px}
+ .acts .btn{width:100%}.alt{background:#fff!important;color:var(--g)!important;border:2px solid var(--g);box-shadow:none!important}
+ .lg{position:fixed;top:14px;right:14px;display:flex;background:#ffffff26;border:1px solid #ffffff55;border-radius:50px;padding:3px}
+ .lg button{border:0;background:none;color:#fff;font:600 .85rem 'Poppins','Hind';padding:5px 13px;border-radius:50px;cursor:pointer}.lg button.on{background:var(--o)}
+ [hidden]{display:none!important}
+ @media print{body{background:#fff;padding:0}.rc{box-shadow:none}.acts,.lg{display:none}}
+</style>
+</head>
+<body>
+<div class="lg" id="lg"><button data-l="en" class="on">EN</button><button data-l="hi">हिं</button></div>
+<main class="rc">
+  <div class="top">
+    <img class="logo" src="images/logo.png" alt="Harikripa Samarpan Foundation" onerror="this.remove()">
+    <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="amt" id="amt">₹0</div>
+    <div class="ok" data-t="paid">Paid Successfully</div>
+  </div>
+  <div class="box">
+    <div class="row"><span data-t="pid">Payment Id</span><span id="pid">–</span></div>
+    <div class="row"><span data-t="seva">Seva</span><span id="seva">–</span></div>
+    <div class="row"><span data-t="on">Paid On</span><span id="on">–</span></div>
+  </div>
+  <div class="box" id="dbox">
+    <div class="row"><span data-t="name">Name</span><span id="name">–</span></div>
+    <div class="row"><span data-t="email">Email</span><span id="email">–</span></div>
+    <div class="row"><span data-t="phone">Mobile Number</span><span id="phone">–</span></div>
+  </div>
+  <div class="msg"><h1>🙏 <span data-t="thx">Thank you</span><span id="nm"></span>!</h1>
+    <p data-t="msg">Your generous donation will give food, care and shelter to Gau Mata. May your seva bring you blessings.</p></div>
+  <div class="acts">
+    <button class="btn" id="print" data-t="print">Download / Print Receipt</button>
+    <a class="btn alt" id="share" target="_blank" rel="noopener" data-t="share">Share on WhatsApp</a>
+    <a class="btn alt" href="index.html" data-t="home">Back to Home</a>
+  </div>
+</main>
+<script>
+const T = {
+ en:{paid:"Paid Successfully",pid:"Payment Id",seva:"Seva",on:"Paid On",name:"Name",email:"Email",phone:"Mobile Number",thx:"Thank you",print:"Download / Print Receipt",share:"Share on WhatsApp",home:"Back to Home",
+  msg:"Your generous donation will give food, care and shelter to Gau Mata. May your seva bring you blessings.",wa:"I just donated for Gau Seva at Harikripa Samarpan Foundation. You can join too: "},
+ hi:{paid:"भुगतान सफल",pid:"पेमेंट आईडी",seva:"सेवा",on:"भुगतान का समय",name:"नाम",email:"ईमेल",phone:"मोबाइल नंबर",thx:"धन्यवाद",print:"रसीद डाउनलोड / प्रिंट करें",share:"WhatsApp पर शेयर करें",home:"होम पर वापस जाएँ",
+  msg:"आपका उदार दान गौ माता को भोजन, देखभाल और आश्रय देगा। आपकी सेवा आपके लिए आशीर्वाद लाए।",wa:"मैंने हरिकृपा समर्पण फाउंडेशन में गौ सेवा के लिए दान किया है। आप भी जुड़ सकते हैं: "}};
+let d = {}; try { d = JSON.parse(sessionStorage.getItem("donation") || "{}"); } catch (e) {}
+const q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const pid = d.pid || q.get("pid") || "";
+const set = (id, v) => $(id).textContent = v || "–";
+set("pid", pid); set("seva", d.seva); set("name", d.name); set("email", d.email); set("phone", d.phone ? "+91" + d.phone : "");
+$("amt").textContent = d.amt ? "₹" + Number(d.amt).toLocaleString("en-IN") + ".00" : "₹ –";
+set("on", new Date(d.t || Date.now()).toLocaleString("en-IN", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata"}) + " IST");
+if (!d.name && !d.email && !d.phone) $("dbox").hidden = true;
+$("nm").textContent = d.name ? ", " + d.name : "";
+function lang(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[l][e.dataset.t]);
+  document.querySelectorAll("#lg button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  $("share").href = "https://wa.me/?text=" + encodeURIComponent(T[l].wa + location.origin);
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+document.querySelectorAll("#lg button").forEach(b => b.onclick = () => lang(b.dataset.l));
+$("print").onclick = () => print();
+let s = "en"; try { s = localStorage.getItem("lang") || "en"; } catch (e) {}
+lang(s);
+</script>
+</body>
+</html>
