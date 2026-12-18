@@ -165,3 +165,10 @@ $$("video").forEach(v => {
   v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {threshold: .4}).observe(v);
 });
+
+/* mobile sticky Donate Now: form dikhe to hide, door jaye to show */
+(function () {
+  const st = document.querySelector(".sticky"), fm = document.querySelector("#dform");
+  if (!st || !fm) return;
+  new IntersectionObserver(es => st.classList.toggle("hide", es[0].isIntersecting), { threshold: 0 }).observe(fm);
+})();
