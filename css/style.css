@@ -210,3 +210,6 @@ footer p{color:#a9bbb5}footer .brand{color:#fff;margin-bottom:12px}
 
 .pvideo video{width:100%;display:block;aspect-ratio:5/4;object-fit:cover;background:#000;border-radius:22px;box-shadow:0 20px 50px -20px #0a3f3366}
 @media(max-width:1000px){.pvideo{order:-1}}
+
+.sticky{transition:opacity .3s,transform .3s}
+.sticky.hide{opacity:0;pointer-events:none;transform:translateY(120%)}
